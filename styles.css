@@ -1,0 +1,154 @@
+:root {
+  --bg: #f4f5f7;
+  --card: #ffffff;
+  --text: #1f2933;
+  --muted: #616e7c;
+  --border: #d9dee4;
+  --primary: #1f5fa8;
+  --hr-input: #fffbe0;
+  --error: #b42318;
+
+  --st-not-started-bg: #e9ebee;
+  --st-not-started-fg: #4a5560;
+  --st-progress-bg: #fff1d6;
+  --st-progress-fg: #8a5300;
+  --st-ready-bg: #d7f1f1;
+  --st-ready-fg: #0d6464;
+  --st-closed-bg: #dcf3e2;
+  --st-closed-fg: #17663a;
+  --overdue-bg: #fde3e1;
+  --overdue-fg: #b42318;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+h1, h2, h3 { margin: 0 0 12px; line-height: 1.2; }
+h1 { font-size: 1.4rem; }
+h2 { font-size: 1.1rem; }
+h3 { font-size: 1rem; }
+
+.app-header { padding: 20px 16px 8px; max-width: 960px; margin: 0 auto; }
+.subtitle { margin: 0; color: var(--muted); }
+
+.layout { max-width: 960px; margin: 0 auto; padding: 8px 16px 40px; display: grid; gap: 16px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  min-width: 0;
+}
+
+#employee-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.form-actions { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; }
+
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field label { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+
+input, select, textarea, button { font: inherit; }
+
+input, select, textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text);
+}
+
+.hr-input { background: var(--hr-input); }
+
+input:focus, select:focus, textarea:focus, button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--error); }
+
+.error { margin: 0; min-height: 0; font-size: 0.8rem; color: var(--error); }
+.error:empty { display: none; }
+
+.btn {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text);
+  cursor: pointer;
+}
+.btn:hover { background: #f0f2f5; }
+.btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-primary:hover { background: #174b86; }
+.btn-small { padding: 4px 10px; font-size: 0.85rem; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.stat { background: var(--bg); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; min-width: 0; }
+.stat-label { font-size: 0.8rem; color: var(--muted); }
+.stat-value { font-size: 1.3rem; font-weight: 700; white-space: nowrap; }
+
+.filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+
+.list-title { margin-top: 4px; }
+.empty-state { color: var(--muted); background: var(--card); border: 1px dashed var(--border); border-radius: 10px; padding: 20px; text-align: center; }
+.empty-state[hidden] { display: none; }
+.warning { color: var(--overdue-fg); background: var(--overdue-bg); border-radius: 8px; padding: 10px 12px; }
+
+.employee-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+
+.employee { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; min-width: 0; }
+.employee.is-overdue { border-left: 4px solid var(--overdue-fg); }
+
+.employee-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: flex-start; }
+.employee-name { margin: 0; font-size: 1.05rem; font-weight: 600; }
+.employee-meta { margin: 2px 0 0; color: var(--muted); font-size: 0.875rem; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+.badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
+.status-not-started { background: var(--st-not-started-bg); color: var(--st-not-started-fg); }
+.status-in-progress { background: var(--st-progress-bg); color: var(--st-progress-fg); }
+.status-ready { background: var(--st-ready-bg); color: var(--st-ready-fg); }
+.status-closed { background: var(--st-closed-bg); color: var(--st-closed-fg); }
+.badge-overdue { background: var(--overdue-bg); color: var(--overdue-fg); }
+
+.employee-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 14px; }
+.employee-body h3 { font-size: 0.9rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+
+.clearances { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; }
+.clearance { display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 4px 0; }
+.clearance input { width: 18px; height: 18px; margin: 0; flex: none; }
+.clearance-state { font-size: 0.75rem; color: var(--muted); }
+.clearance-state.done { color: var(--st-closed-fg); font-weight: 600; }
+
+.pay-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.pay-form .field-wide { grid-column: 1 / -1; }
+.pay-form textarea { resize: vertical; min-height: 60px; }
+.pay-form .error { grid-column: 1 / -1; }
+.pay-actions { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.pay-saved { font-size: 0.8rem; color: var(--st-closed-fg); }
+
+.pay-note { margin: 0 0 10px; padding: 8px 10px; background: var(--st-ready-bg); color: var(--st-ready-fg); border-radius: 6px; font-size: 0.85rem; }
+.pay-summary { margin: 0 0 10px; font-size: 0.9rem; }
+
+.employee-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+
+@media (max-width: 480px) {
+  .layout { padding: 8px 12px 32px; }
+  .app-header { padding: 16px 12px 4px; }
+  .card, .employee { padding: 12px; }
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stat-wide { grid-column: 1 / -1; }
+  .pay-form { grid-template-columns: minmax(0, 1fr); }
+  .employee-body { grid-template-columns: minmax(0, 1fr); }
+}

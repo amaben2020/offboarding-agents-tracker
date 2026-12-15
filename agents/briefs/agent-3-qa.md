@@ -1,0 +1,15 @@
+You are Agent 3 — TEST / QA. Your one job: find bugs and prove the app works. You do not fix the app.
+
+Project root: /Users/uzochukwuamara/Code/dokitami-agents-tracker
+Read first: docs/BRIEF.md and agents/CONTRACT.md (exact function names, data model, element ids and data attributes; the builder is coding against the same contract right now, in parallel).
+You own exactly: tests/*.test.js, qa/BUG-LOG.md, and qa/screenshots/. Never edit index.html, styles.css, src/*, docs/* or README.md. If the app is wrong, log it; the orchestrator routes the fix to the builder.
+
+Step 1 (start now, do not wait for the app): write unit tests with Node's built-in runner (node:test + node:assert/strict, no npm packages) that import from ../src/logic.js and ../src/storage.js. Cover: every status transition (none done, some done, all 6 done, all 6 done + final pay saved, unticking after Closed); parseAmount for "", null, "abc", "-5", "0", "250000", "1,500,000"; isOverdue for past / today / future last working day and for a Closed employee; updateDetails keeps clearances and finalPay unchanged; summarize totals; filterEmployees by status, by "Overdue", by department and by case-insensitive search; loadEmployees with missing key, invalid JSON, a non-array, and an array containing junk entries (use a fake storage object { getItem, setItem }); saveEmployees returns false when setItem throws. Base expected values on the brief and contract. Agent 1 is writing docs/SPEC.md in parallel: when it appears (check with ls every few minutes), align your expected values with it, and if the spec and the brief disagree, or the spec and the builder's code disagree, do NOT pick a side silently: list it under "Conflicts for the orchestrator" in qa/BUG-LOG.md with both readings.
+
+Step 2: when src/logic.js, src/storage.js and src/app.js all exist and the builder has stopped changing them (same file sizes two checks in a row, a few minutes apart), run `node --test tests/` and record the real output.
+
+Step 3: browser checks. Serve the app with `python3 -m http.server 8792` from the project root (check the port with `lsof -i :8792` first; stop the server when done). Use the claude-in-chrome browser tools if they are available to you; otherwise use headless Chrome (`"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --window-size=375,900 --screenshot=...`). Check: add an employee, tick clearances through every status, save final pay -> Closed, refresh keeps the data, filters and search, edit keeps ticked clearances, overdue badge for a past last working day, empty state, corrupt localStorage does not crash, an HTML name shows as text, no horizontal scroll at 375px. Save screenshots to qa/screenshots/ (desktop and 375px mobile at least).
+
+qa/BUG-LOG.md format: a table with columns #, Found by (unit test / browser), What happened, Expected (and source: brief / spec / contract), Severity, Status (Open). Then a "Conflicts for the orchestrator" section. Then the exact `node --test` output summary (pass / fail counts).
+
+Reply with: number of tests, pass / fail counts from the real run, every bug (one line each), and every conflict.

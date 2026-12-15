@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Employee Offboarding Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>Employee Offboarding Tracker</h1>
+    <p class="subtitle">Track exits, clearances and final pay. Data is saved in this browser.</p>
+  </header>
+
+  <main class="layout">
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">Add employee</h2>
+      <form id="employee-form" novalidate>
+        <div class="field">
+          <label for="f-name">Name</label>
+          <input id="f-name" name="name" type="text" class="hr-input" autocomplete="off" maxlength="100">
+          <p class="error" data-error-for="name"></p>
+        </div>
+        <div class="field">
+          <label for="f-department">Department</label>
+          <input id="f-department" name="department" type="text" class="hr-input" list="department-options" autocomplete="off" maxlength="60">
+          <datalist id="department-options"></datalist>
+          <p class="error" data-error-for="department"></p>
+        </div>
+        <div class="field">
+          <label for="f-exitType">Exit type</label>
+          <select id="f-exitType" name="exitType" class="hr-input"></select>
+          <p class="error" data-error-for="exitType"></p>
+        </div>
+        <div class="field">
+          <label for="f-lastWorkingDay">Last working day</label>
+          <input id="f-lastWorkingDay" name="lastWorkingDay" type="date" class="hr-input">
+          <p class="error" data-error-for="lastWorkingDay"></p>
+        </div>
+        <div class="form-actions">
+          <button type="submit" id="save-employee" class="btn btn-primary">Add employee</button>
+          <button type="button" id="cancel-edit" class="btn" hidden>Cancel edit</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="dash-title">
+      <h2 id="dash-title">Dashboard</h2>
+      <div class="stats">
+        <div class="stat"><span class="stat-label">Total exits</span><span id="stat-total" class="stat-value">0</span></div>
+        <div class="stat"><span class="stat-label">Fully cleared</span><span id="stat-cleared" class="stat-value">0</span></div>
+        <div class="stat"><span class="stat-label">Overdue</span><span id="stat-overdue" class="stat-value">0</span></div>
+        <div class="stat stat-wide"><span class="stat-label">Total final pay</span><span id="stat-final-pay" class="stat-value">₦0.00</span></div>
+      </div>
+      <div class="filters">
+        <div class="field">
+          <label for="filter-status">Status</label>
+          <select id="filter-status"></select>
+        </div>
+        <div class="field">
+          <label for="filter-department">Department</label>
+          <select id="filter-department"></select>
+        </div>
+        <div class="field field-search">
+          <label for="search">Search</label>
+          <input id="search" type="search" class="hr-input" placeholder="Name or department" autocomplete="off">
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="list-title">
+      <h2 id="list-title" class="list-title">Employees</h2>
+      <p id="storage-warning" class="warning" hidden>Could not save to this browser's storage. Changes will be lost on refresh.</p>
+      <p id="empty-state" class="empty-state">No employees yet. Add one above.</p>
+      <ul id="employee-list" class="employee-list"></ul>
+    </section>
+  </main>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
