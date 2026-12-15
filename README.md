@@ -2,7 +2,7 @@
 
 A single-page web app for HR to track employee exits, the six clearances, final pay and an auto-computed status, saved in the browser.
 
-Live app: (added at deploy)
+Live app: https://offboarding-agents-tracker.vercel.app
 
 ## Run
 
